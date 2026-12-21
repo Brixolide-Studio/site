@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brixolide Studio — Production Vidéo, Reels & Gestion Photo</title>
+  <meta name="description" content="Production vidéo, Reels & gestion photo pour commerçants et créateurs en Haute-Savoie (Thônes, Annecy) et en distanciel." />
+
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brixDark: '#0a0f1d',
+            brixCard: '#11182c',
+            brixCyan: '#00d2ff',
+            brixViolet: '#7b2cbf',
+          },
+          boxShadow: {
+            'glow-cyan': '0 0 28px -6px rgba(0, 210, 255, 0.35)',
+            'glow-violet': '0 0 28px -6px rgba(123, 44, 191, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle background grid pattern */
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(0, 210, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(123, 44, 191, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #00d2ff 0%, #8b5cf6 60%, #7b2cbf 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased bg-slate-50 text-slate-900 dark:bg-[#0a0f1d] dark:text-slate-100 transition-colors duration-300 overflow-x-hidden">
+
+  <!-- ===================== 1. NAVIGATION FIXE ===================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-[#0a0f1d]/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Logo Brixolide Studio (SVG Cube Isométrique Cyan/Violet) -->
+      <a href="#accueil" class="flex items-center gap-3 group">
+        <svg class="w-9 h-9 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Brixolide Studio">
+          <defs>
+            <linearGradient id="cyanGrad" x1="12" y1="8" x2="46" y2="38" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#00f2fe" />
+              <stop offset="100%" stop-color="#00a8e8" />
+            </linearGradient>
+            <linearGradient id="violetGrad" x1="18" y1="26" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#a855f7" />
+              <stop offset="100%" stop-color="#6d28d9" />
+            </linearGradient>
+          </defs>
+          <!-- Face supérieure droite cyan -->
+          <polygon points="32,6 52,18 42,24 22,12" fill="url(#cyanGrad)" />
+          <!-- Bloc central avant cyan -->
+          <polygon points="20,20 32,27 32,42 20,35" fill="#00d2ff" />
+          <polygon points="32,27 44,20 44,35 32,42" fill="#0284c7" />
+          <polygon points="20,20 32,13 44,20 32,27" fill="#67e8f9" />
+          <!-- Arêtes / blocs violet en soutien -->
+          <polygon points="10,22 18,17 18,30 10,35" fill="url(#violetGrad)" />
+          <polygon points="14,39 32,50 32,58 14,47" fill="#7b2cbf" />
+          <polygon points="32,50 52,38 52,46 32,58" fill="#5b21b6" />
+          <polygon points="46,24 54,19 54,34 46,39" fill="url(#violetGrad)" />
+        </svg>
+        <div class="leading-tight">
+          <span class="block text-base font-extrabold tracking-wide text-slate-900 dark:text-white">
+            BRIXOLIDE
+          </span>
+          <span class="block text-[10px] font-bold tracking-[0.22em] text-[#00a8e8] dark:text-[#00d2ff] uppercase">
+            Studio
+          </span>
+        </div>
+      </a>
+
+      <!-- Liens desktop -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#showreel" class="hover:text-[#00a8e8] dark:hover:text-[#00d2ff] transition-colors">Showreel & Exemples</a>
+        <a href="#tarifs" class="hover:text-[#00a8e8] dark:hover:text-[#00d2ff] transition-colors">Services & Tarifs</a>
+        <a href="#processus" class="hover:text-[#00a8e8] dark:hover:text-[#00d2ff] transition-colors">Comment ça se passe</a>
+        <a href="#contact" class="hover:text-[#00a8e8] dark:hover:text-[#00d2ff] transition-colors">Contact</a>
+      </nav>
+
+      <!-- Actions droite : Toggle Thème + CTA + Burger -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Bouton Thème Clair/Sombre -->
+        <button id="theme-toggle" type="button" aria-label="Changer le thème clair/sombre" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:border-[#00d2ff] transition-colors">
+          <!-- Soleil (affiché en mode sombre) -->
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Lune (affiché en mode clair) -->
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <a href="#contact" class="hidden sm:inline-flex items-center px-4 py-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-[#00d2ff] to-[#7b2cbf] hover:opacity-95 transition-opacity shadow-glow-cyan">
+          Demander un devis
+        </a>
+
+        <!-- Menu Mobile -->
+        <button id="mobile-menu-btn" type="button" aria-label="Ouvrir le menu" class="md:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Mobile déroulante -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0a0f1d] px-4 py-3 space-y-2">
+      <a href="#showreel" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-[#00d2ff]">Showreel & Exemples</a>
+      <a href="#tarifs" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-[#00d2ff]">Services & Tarifs</a>
+      <a href="#processus" class="block py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-[#00d2ff]">Comment ça se passe</a>
+      <a href="#contact" class="block py-2 text-sm font-semibold text-[#00a8e8] dark:text-[#00d2ff]">Demander un devis</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== 1. HERO ===================== -->
+    <section id="accueil" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 bg-grid-pattern overflow-hidden">
+      <!-- Halos lumineux décoratifs -->
+      <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#00d2ff]/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute top-20 -right-24 w-96 h-96 rounded-full bg-[#7b2cbf]/20 blur-3xl"></div>
+
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <!-- Badges de zone -->
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 mb-6">
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#00d2ff]/10 text-[#0284c7] dark:text-[#00d2ff] border border-[#00d2ff]/30">
+            📍 Thônes
+          </span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#7b2cbf]/10 text-[#7b2cbf] dark:text-purple-300 border border-[#7b2cbf]/30">
+            📍 Annecy
+          </span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-200/70 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
+            🌐 Distanciel (France & Francophonie)
+          </span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white mb-6">
+          Production vidéo, <span class="gradient-text">Reels &amp; gestion photo</span> pour commerçants et créateurs
+        </h1>
+
+        <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-600 dark:text-slate-300 mb-9 leading-relaxed">
+          Haute-Savoie &amp; distanciel. Des contenus verticaux dynamiques et des publications photo clés en main pour booster votre visibilité locale et en ligne, sans perdre de temps.
+        </p>
+
+        <!-- Boutons CTA -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-base font-bold text-white bg-gradient-to-r from-[#00d2ff] to-[#7b2cbf] hover:opacity-95 transition-all shadow-glow-cyan">
+            <span>Demander un devis</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <a href="#tarifs" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-base font-semibold border border-slate-300 dark:border-slate-700 bg-white/80 dark:bg-[#11182c]/80 text-slate-800 dark:text-slate-100 hover:border-[#00d2ff] dark:hover:border-[#00d2ff] transition-colors">
+            Voir les tarifs
+          </a>
+        </div>
+
+        <!-- Mini preuves / indicateurs -->
+        <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-[#11182c]/60 p-4">
+            <p class="text-xl font-extrabold text-[#00a8e8] dark:text-[#00d2ff]">1 seul tournage</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">optimisé pour tout le mois</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-[#11182c]/60 p-4">
+            <p class="text-xl font-extrabold text-[#7b2cbf] dark:text-purple-400">Prêt à poster</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">sous-titres, musique &amp; étalonnage</p>
+          </div>
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-[#11182c]/60 p-4">
+            <p class="text-xl font-extrabold text-slate-900 dark:text-white">Tarifs fixes</p>
+            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">sans surprise ni engagement lourd</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 2. SHOWREEL & EXEMPLES ===================== -->
+    <section id="showreel" class="py-20 sm:py-24 border-t border-slate-200 dark:border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#00a8e8] dark:text-[#00d2ff]">Portfolio &amp; Réalisations</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">Showreel &amp; Exemples concrets</h2>
+          <p class="text-slate-600 dark:text-slate-300 mt-3 text-sm sm:text-base">
+            Découvrez un aperçu de nos productions : formats courts rythmés, captations sportives et contenus photo pensés pour les réseaux.
+          </p>
+        </div>
+
+        <!-- Grand encart interactif Showreel (45-60s) -->
+        <div class="relative rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-900 shadow-2xl mb-12 group">
+          <div class="relative aspect-video w-full bg-gradient-to-br from-[#0a0f1d] via-[#131c36] to-[#1e1136] flex flex-col items-center justify-center p-6 text-center">
+            <!-- Décoration subtile -->
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(0,210,255,0.18),transparent_50%),radial-gradient(circle_at_70%_70%,rgba(123,44,191,0.22),transparent_50%)]"></div>
+
+            <!-- Bouton Play Interactif -->
+            <button type="button" onclick="openPreviewModal('Showreel Brixolide Studio (45–60 s)', 'Aperçu vidéo principal — prêt à être remplacé par votre lien YouTube (embed) ou fichier MP4 hébergé.', 'showreel')" class="relative z-10 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white/10 border-2 border-[#00d2ff] backdrop-blur-sm flex items-center justify-center text-white shadow-glow-cyan transition-transform duration-300 group-hover:scale-110">
+              <svg class="w-9 h-9 sm:w-10 sm:h-10 ml-1 text-[#00d2ff]" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </button>
+
+            <div class="relative z-10 mt-6">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#00d2ff]/20 text-[#00d2ff] border border-[#00d2ff]/40 mb-2">
+                SHOWREEL • 45–60 s
+              </span>
+              <h3 class="text-xl sm:text-2xl font-bold text-white">Brixolide Studio — Bande démo</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-md mx-auto">
+                Emplacement prêt à intégrer votre vidéo YouTube ou MP4. Cliquez pour ouvrir l'aperçu.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filtres de catégorie -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-8" role="tablist" aria-label="Filtrer les exemples">
+          <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-[#00d2ff] text-slate-950 transition-all">
+            Tous les exemples
+          </button>
+          <button type="button" data-filter="reel" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition-all">
+            Reels Commerce
+          </button>
+          <button type="button" data-filter="sport" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition-all">
+            Sport &amp; Live
+          </button>
+          <button type="button" data-filter="photo" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition-all">
+            Photo &amp; Carrousel
+          </button>
+        </div>
+
+        <!-- 3 Cartes d'exemples concrets -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Carte 1 : Reel Commerce -->
+          <article class="portfolio-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11182c] overflow-hidden shadow-sm hover:border-[#00d2ff]/70 transition-all flex flex-col" data-category="reel">
+            <div class="relative aspect-[4/3] bg-gradient-to-br from-[#0a0f1d] to-[#0284c7]/40 flex items-center justify-center p-6">
+              <div class="text-center">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-[#00d2ff]/20 border border-[#00d2ff]/50 flex items-center justify-center mb-3">
+                  <svg class="w-6 h-6 text-[#00d2ff]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-cyan-200">Format Vertical 9:16</span>
+              </div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#00d2ff] text-slate-950">Reel • 30 s</span>
+            </div>
+            <div class="p-5 flex flex-col flex-1">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Reel Commerce &amp; Ambiance</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 flex-1">
+                Plans dynamiques (« POV »), préparation produit, musique libre de droits et sous-titres rythmés pour capter l'attention en boutique ou restaurant.
+              </p>
+              <button type="button" onclick="openPreviewModal('Reel Commerce & Ambiance', 'Exemple de vidéo verticale 9:16 (15–45 s) idéale pour les commerçants locaux de Thônes et Annecy.', 'reel')" class="mt-4 w-full py-2.5 rounded-xl text-sm font-semibold border border-[#00d2ff]/50 text-[#0284c7] dark:text-[#00d2ff] hover:bg-[#00d2ff]/10 transition-colors">
+                Prévisualiser l'exemple
+              </button>
+            </div>
+          </article>
+
+          <!-- Carte 2 : Sport / Overlay Live -->
+          <article class="portfolio-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11182c] overflow-hidden shadow-sm hover:border-[#7b2cbf]/70 transition-all flex flex-col" data-category="sport">
+            <div class="relative aspect-[4/3] bg-gradient-to-br from-[#0a0f1d] to-[#7b2cbf]/45 flex items-center justify-center p-6">
+              <div class="text-center">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-[#7b2cbf]/25 border border-[#7b2cbf]/60 flex items-center justify-center mb-3">
+                  <svg class="w-6 h-6 text-purple-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.636 18.364a9 9 0 010-12.728m12.728 0a9 9 0 010 12.728m-9.9-2.829a5 5 0 010-7.07m7.072 0a5 5 0 010 7.07M13 12a1 1 0 11-2 0 1 1 0 012 0z" />
+                  </svg>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-purple-200">Captation &amp; Habillage</span>
+              </div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#7b2cbf] text-white">Sport / Live</span>
+            </div>
+            <div class="p-5 flex flex-col flex-1">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Extrait Sport &amp; Overlay Live</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 flex-1">
+                Résumé de match, aftermovie d'événement sportif ou habillage graphique en direct (scoreboard, transitions, bandeaux sponsors).
+              </p>
+              <button type="button" onclick="openPreviewModal('Extrait Sport & Overlay Live', 'Exemple d’habillage live et de montage dynamique adapté aux clubs sportifs et événements en Haute-Savoie.', 'sport')" class="mt-4 w-full py-2.5 rounded-xl text-sm font-semibold border border-[#7b2cbf]/50 text-[#7b2cbf] dark:text-purple-300 hover:bg-[#7b2cbf]/10 transition-colors">
+                Prévisualiser l'exemple
+              </button>
+            </div>
+          </article>
+
+          <!-- Carte 3 : Carrousel / Post Photo -->
+          <article class="portfolio-card rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11182c] overflow-hidden shadow-sm hover:border-[#00d2ff]/70 transition-all flex flex-col" data-category="photo">
+            <div class="relative aspect-[4/3] bg-gradient-to-br from-[#0a0f1d] via-[#172554] to-[#6d28d9]/40 flex items-center justify-center p-6">
+              <div class="text-center">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-white/10 border border-white/30 flex items-center justify-center mb-3">
+                  <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-200">Feed Instagram &amp; Carrousels</span>
+              </div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-900">Post Photo</span>
+            </div>
+            <div class="p-5 flex flex-col flex-1">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white">Carrousel &amp; Post Photo</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 flex-1">
+                Photos HD retouchées, mise en page de carrousel harmonieuse, rédaction de la légende, sélection des hashtags et programmation via Meta Business Suite.
+              </p>
+              <button type="button" onclick="openPreviewModal('Carrousel & Post Photo', 'Exemple de série photo retouchée et programmée pour maintenir un feed cohérent et actif toute la semaine.', 'photo')" class="mt-4 w-full py-2.5 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-200 hover:border-[#00d2ff] transition-colors">
+                Prévisualiser l'exemple
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. SERVICES & TARIFS ===================== -->
+    <section id="tarifs" class="py-20 sm:py-24 bg-slate-100/70 dark:bg-[#0d1426] border-t border-slate-200 dark:border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#7b2cbf] dark:text-purple-400">Grille Tarifaire</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">Deux services clairs &amp; complémentaires</h2>
+          <p class="text-slate-600 dark:text-slate-300 mt-3 text-sm sm:text-base">
+            Choisissez la vidéo, la photo gérée ou combinez les deux avec l'option Duo pour rentabiliser un seul déplacement.
+          </p>
+        </div>
+
+        <!-- Onglets de bascule rapide (mobile-friendly) -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-12">
+          <button type="button" onclick="switchServiceTab('video')" id="tab-video" class="service-tab px-5 py-2.5 rounded-2xl text-sm font-bold bg-[#00d2ff] text-slate-950 shadow-glow-cyan transition-all">
+            Service 1 — Reels &amp; Vidéo
+          </button>
+          <button type="button" onclick="switchServiceTab('photo')" id="tab-photo" class="service-tab px-5 py-2.5 rounded-2xl text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-[#7b2cbf] transition-all">
+            Service 2 — Gestion Photo
+          </button>
+          <button type="button" onclick="switchServiceTab('all')" id="tab-all" class="service-tab px-5 py-2.5 rounded-2xl text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-[#00d2ff] transition-all">
+            Tout afficher
+          </button>
+        </div>
+
+        <!-- SERVICE 1 : REELS & FORMATS COURTS -->
+        <div id="section-service-video" class="mb-16">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-[#00d2ff]/15 text-[#0284c7] dark:text-[#00d2ff] border border-[#00d2ff]/30">
+              Service 1
+            </span>
+            <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white">Reels &amp; Formats courts (Commerçants locaux)</h3>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Pack Test -->
+            <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11182c] p-7 flex flex-col">
+              <div class="mb-4">
+                <h4 class="text-xl font-bold text-slate-900 dark:text-white">Pack Test</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Prestation ponctuelle</p>
+              </div>
+              <div class="mb-6">
+                <span class="text-3xl font-extrabold text-slate-900 dark:text-white">150 € – 190 €</span>
+                <span class="block text-xs text-slate-500 dark:text-slate-400 mt-1">la prestation*</span>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300 mb-8 flex-1">
+                <li class="flex items-start gap-2.5"><span class="text-[#00d2ff] font-bold">✓</span> <span><strong>1h de tournage</strong> sur place</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00d2ff] font-bold">✓</span> <span><strong>2 Reels montés</strong> (15 à 45 s)</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00d2ff] font-bold">✓</span> <span>Musique libre de droits, sous-titres dynamiques &amp; étalonnage léger</span></li>
+              </ul>
+              <button type="button" onclick="selectPackForQuote('Pack Test — Reels (150 € – 190 €)')" class="w-full py-3 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-white hover:border-[#00d2ff] hover:text-[#00a8e8] dark:hover:text-[#00d2ff] transition-colors">
+                Choisir ce pack
+              </button>
+            </div>
+
+            <!-- Pack Mensuel Essentiel (RECOMMANDÉ) -->
+            <div class="relative rounded-3xl border-2 border-[#00d2ff] bg-white dark:bg-[#131d36] p-7 flex flex-col shadow-glow-cyan">
+              <span class="absolute -top-3.5 right-6 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-gradient-to-r from-[#00d2ff] to-[#7b2cbf] text-white">
+                Recommandé
+              </span>
+              <div class="mb-4">
+                <h4 class="text-xl font-bold text-slate-900 dark:text-white">Pack Mensuel « Essentiel »</h4>
+                <p class="text-xs text-[#0284c7] dark:text-[#00d2ff] font-semibold mt-1">1 vidéo / semaine</p>
+              </div>
+              <div class="mb-6">
+                <span class="text-3xl font-extrabold text-slate-900 dark:text-white">290 € – 350 €</span>
+                <span class="block text-xs text-slate-500 dark:text-slate-400 mt-1">par mois* (soit ~75 €/vidéo)</span>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300 mb-8 flex-1">
+                <li class="flex items-start gap-2.5"><span class="text-[#00d2ff] font-bold">✓</span> <span><strong>Tournage 2h</strong> par mois sur place</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00d2ff] font-bold">✓</span> <span><strong>4 Reels / mois</strong> prêts à poster</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00d2ff] font-bold">✓</span> <span>Sous-titres dynamiques, musique &amp; étalonnage</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00d2ff] font-bold">✓</span> <span>1 série de retouches incluse par vidéo</span></li>
+              </ul>
+              <button type="button" onclick="selectPackForQuote('Pack Mensuel Essentiel — 4 Reels (290 € – 350 €/mois)')" class="w-full py-3 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#00d2ff] to-[#7b2cbf] hover:opacity-95 transition-opacity">
+                Demander ce pack
+              </button>
+            </div>
+
+            <!-- Pack Mensuel Boost -->
+            <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11182c] p-7 flex flex-col">
+              <div class="mb-4">
+                <h4 class="text-xl font-bold text-slate-900 dark:text-white">Pack Mensuel « Boost »</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Visibilité maximale</p>
+              </div>
+              <div class="mb-6">
+                <span class="text-3xl font-extrabold text-slate-900 dark:text-white">550 € – 650 €</span>
+                <span class="block text-xs text-slate-500 dark:text-slate-400 mt-1">par mois*</span>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300 mb-8 flex-1">
+                <li class="flex items-start gap-2.5"><span class="text-[#00d2ff] font-bold">✓</span> <span><strong>Tournage 3h</strong> par mois sur place</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00d2ff] font-bold">✓</span> <span><strong>8 Reels / mois</strong> (2 vidéos / semaine)</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#00d2ff] font-bold">✓</span> <span><strong>Photos d'appoint &amp; miniatures</strong> incluses</span></li>
+              </ul>
+              <button type="button" onclick="selectPackForQuote('Pack Mensuel Boost — 8 Reels (550 € – 650 €/mois)')" class="w-full py-3 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-white hover:border-[#00d2ff] hover:text-[#00a8e8] dark:hover:text-[#00d2ff] transition-colors">
+                Choisir ce pack
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SERVICE 2 : GESTION DE POSTS PHOTO -->
+        <div id="section-service-photo">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-[#7b2cbf]/15 text-[#7b2cbf] dark:text-purple-300 border border-[#7b2cbf]/30">
+              Service 2
+            </span>
+            <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white">Gestion de Posts Photo</h3>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Pack Photo Vitrine -->
+            <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11182c] p-7 flex flex-col">
+              <div class="mb-4">
+                <h4 class="text-xl font-bold text-slate-900 dark:text-white">Pack Photo « Vitrine »</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Prestation ponctuelle</p>
+              </div>
+              <div class="mb-6">
+                <span class="text-3xl font-extrabold text-slate-900 dark:text-white">120 € – 150 €</span>
+                <span class="block text-xs text-slate-500 dark:text-slate-400 mt-1">la prestation*</span>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300 mb-8 flex-1">
+                <li class="flex items-start gap-2.5"><span class="text-[#7b2cbf] dark:text-purple-400 font-bold">✓</span> <span><strong>1h de shooting</strong> sur place</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#7b2cbf] dark:text-purple-400 font-bold">✓</span> <span><strong>10 photos retouchées</strong> (HD, prêtes à poster)</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-slate-400">—</span> <span>Sans gestion ni programmation de publication</span></li>
+              </ul>
+              <button type="button" onclick="selectPackForQuote('Pack Photo Vitrine (120 € – 150 €)')" class="w-full py-3 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-white hover:border-[#7b2cbf] hover:text-[#7b2cbf] dark:hover:text-purple-300 transition-colors">
+                Choisir ce pack
+              </button>
+            </div>
+
+            <!-- Pack Mensuel Présence -->
+            <div class="relative rounded-3xl border-2 border-[#7b2cbf] bg-white dark:bg-[#171230] p-7 flex flex-col shadow-glow-violet">
+              <div class="mb-4">
+                <h4 class="text-xl font-bold text-slate-900 dark:text-white">Pack Mensuel « Présence »</h4>
+                <p class="text-xs text-[#7b2cbf] dark:text-purple-300 font-semibold mt-1">1 post / semaine géré</p>
+              </div>
+              <div class="mb-6">
+                <span class="text-3xl font-extrabold text-slate-900 dark:text-white">190 € – 240 €</span>
+                <span class="block text-xs text-slate-500 dark:text-slate-400 mt-1">par mois*</span>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300 mb-8 flex-1">
+                <li class="flex items-start gap-2.5"><span class="text-[#7b2cbf] dark:text-purple-400 font-bold">✓</span> <span><strong>1h de shooting</strong> sur place</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#7b2cbf] dark:text-purple-400 font-bold">✓</span> <span><strong>4 posts / mois</strong> retouchés &amp; carrousels simples</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#7b2cbf] dark:text-purple-400 font-bold">✓</span> <span>Légendes, hashtags &amp; programmation inclus</span></li>
+              </ul>
+              <button type="button" onclick="selectPackForQuote('Pack Mensuel Présence — 4 posts photo (190 € – 240 €/mois)')" class="w-full py-3 rounded-xl text-sm font-bold text-white bg-[#7b2cbf] hover:opacity-95 transition-opacity">
+                Demander ce pack
+              </button>
+            </div>
+
+            <!-- Pack Mensuel Visibilité -->
+            <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11182c] p-7 flex flex-col">
+              <div class="mb-4">
+                <h4 class="text-xl font-bold text-slate-900 dark:text-white">Pack Mensuel « Visibilité »</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Animation complète</p>
+              </div>
+              <div class="mb-6">
+                <span class="text-3xl font-extrabold text-slate-900 dark:text-white">320 € – 390 €</span>
+                <span class="block text-xs text-slate-500 dark:text-slate-400 mt-1">par mois*</span>
+              </div>
+              <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300 mb-8 flex-1">
+                <li class="flex items-start gap-2.5"><span class="text-[#7b2cbf] dark:text-purple-400 font-bold">✓</span> <span><strong>1h30 de shooting</strong> sur place</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#7b2cbf] dark:text-purple-400 font-bold">✓</span> <span><strong>8 posts / mois</strong> + programmation</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-[#7b2cbf] dark:text-purple-400 font-bold">✓</span> <span><strong>8–12 stories</strong> dédiées (produits, horaires, coulisses)</span></li>
+              </ul>
+              <button type="button" onclick="selectPackForQuote('Pack Mensuel Visibilité — 8 posts + stories (320 € – 390 €/mois)')" class="w-full py-3 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-white hover:border-[#7b2cbf] hover:text-[#7b2cbf] dark:hover:text-purple-300 transition-colors">
+                Choisir ce pack
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ENCART MIS EN AVANT : OPTION DUO -->
+        <div class="mt-10 rounded-3xl border border-[#7b2cbf]/50 bg-gradient-to-r from-[#00d2ff]/10 via-[#7b2cbf]/15 to-[#00d2ff]/10 dark:from-[#0a0f1d] dark:via-[#1e1136] dark:to-[#0a0f1d] p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#7b2cbf] text-white mb-3">
+              Option Duo Vidéo + Photo
+            </span>
+            <h4 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+              +4 posts photo complets en complément d'un pack Reels mensuel
+            </h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-2xl">
+              Réalisés lors du <strong>même déplacement</strong> que votre tournage vidéo : retouches, rédaction des légendes, hashtags et programmation inclus.
+            </p>
+          </div>
+          <div class="shrink-0 text-left md:text-right">
+            <span class="block text-2xl sm:text-3xl font-extrabold gradient-text">+100 € à +130 €</span>
+            <span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">/ mois*</span>
+            <button type="button" onclick="selectPackForQuote('Pack Reels + Option Duo (+4 posts photo)')" class="mt-4 inline-flex items-center px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#00d2ff] to-[#7b2cbf] hover:opacity-95 transition-opacity">
+              Ajouter au devis
+            </button>
+          </div>
+        </div>
+
+        <!-- Mentions légales & déplacements discrètes -->
+        <div class="mt-8 text-center text-xs text-slate-500 dark:text-slate-400 space-y-1">
+          <p>* <em>TVA non applicable, art. 293 B du CGI (micro-entreprise en franchise en base de TVA).</em></p>
+          <p>Déplacements inclus autour de <strong>Thônes</strong>. Forfait déplacement de <strong>+15 € à +25 €</strong> au-delà (Annecy, La Clusaz, Aravis et alentours) selon la distance.</p>
+          <p>Programmation photo réalisée via <em>Meta Business Suite</em> sans partage de mot de passe personnel. Modération quotidienne des DM/commentaires non incluse.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. COMMENT ÇA SE PASSE ===================== -->
+    <section id="processus" class="py-20 sm:py-24 border-t border-slate-200 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#00a8e8] dark:text-[#00d2ff]">Simple &amp; rapide</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">Comment ça se passe ?</h2>
+          <p class="text-slate-600 dark:text-slate-300 mt-3 text-sm sm:text-base">
+            Un process clair en 3 étapes pour ne pas perturber votre activité.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+          <!-- Étape 1 -->
+          <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11182c] p-7 relative">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#00d2ff]/15 text-[#0284c7] dark:text-[#00d2ff] font-extrabold text-xl border border-[#00d2ff]/30 mb-5">
+              1
+            </span>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Échange rapide</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              On définit ensemble vos objectifs, les produits/services à mettre en avant et on bloque un créneau de tournage ou de shooting adapté à vos horaires.
+            </p>
+          </div>
+
+          <!-- Étape 2 -->
+          <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11182c] p-7 relative">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#7b2cbf]/15 text-[#7b2cbf] dark:text-purple-300 font-extrabold text-xl border border-[#7b2cbf]/30 mb-5">
+              2
+            </span>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Tournage / Montage</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Je capture tous les plans du mois en une seule session optimisée (1h à 3h). Ensuite, place au montage dynamique, sous-titres, musique et retouches photo.
+            </p>
+          </div>
+
+          <!-- Étape 3 -->
+          <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11182c] p-7 relative">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-[#00d2ff]/20 to-[#7b2cbf]/20 text-slate-900 dark:text-white font-extrabold text-xl border border-[#00d2ff]/30 mb-5">
+              3
+            </span>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Livraison prête à poster</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Vous validez vos vidéos/photos (1 série de retouches incluse) et les recevez prêtes à publier — ou programmées directement sur vos réseaux.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. CONTACT & DEVIS ===================== -->
+    <section id="contact" class="py-20 sm:py-24 bg-slate-100/70 dark:bg-[#0d1426] border-t border-slate-200 dark:border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Coordonnées -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-[#00a8e8] dark:text-[#00d2ff]">Contact</span>
+              <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mt-2">Parlons de votre projet</h2>
+              <p class="text-slate-600 dark:text-slate-300 mt-3 text-sm sm:text-base leading-relaxed">
+                Un devis clair, un échange rapide ou une question sur un pack ? Écrivez-nous directement ou utilisez le formulaire ci-contre.
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex items-center gap-4 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11182c]">
+                <div class="w-11 h-11 rounded-xl bg-[#00d2ff]/15 text-[#0284c7] dark:text-[#00d2ff] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">E-mail pro</p>
+                  <a href="mailto:contact.brixolidestudio@gmail.com" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white hover:text-[#00d2ff] break-all">contact.brixolidestudio@gmail.com</a>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11182c]">
+                <div class="w-11 h-11 rounded-xl bg-[#7b2cbf]/15 text-[#7b2cbf] dark:text-purple-300 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01M6.5 21h11a4 4 0 004-4V7a4 4 0 00-4-4h-11a4 4 0 00-4 4v10a4 4 0 004 4z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Instagram</p>
+                  <p class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">@brixolide</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11182c]">
+                <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">WhatsApp Business</p>
+                  <p class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">[06 XX XX XX XX — Ligne pro bientôt active]</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-4 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11182c]">
+                <div class="w-11 h-11 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Zone d'intervention</p>
+                  <p class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Thônes, Annecy &amp; distanciel</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulaire de demande de devis (Formspree) -->
+          <div class="lg:col-span-7">
+            <form id="quote-form" action="https://formspree.io/f/mgaynrvj" method="POST" class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#11182c] p-6 sm:p-8 shadow-sm space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="client-name" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Nom / Commerce</label>
+                  <input type="text" id="client-name" name="nom" required placeholder="Ex : Boulangerie du Centre" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0a0f1d] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#00d2ff]" />
+                </div>
+                <div>
+                  <label for="client-email" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">E-mail</label>
+                  <input type="email" id="client-email" name="email" required placeholder="vous@entreprise.fr" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0a0f1d] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#00d2ff]" />
+                </div>
+              </div>
+
+              <div>
+                <label for="pack-select" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Pack souhaité</label>
+                <select id="pack-select" name="pack" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0a0f1d] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#00d2ff]">
+                  <option value="Pack Test — Reels (150 € – 190 €)">Pack Test — Reels (150 € – 190 €)</option>
+                  <option value="Pack Mensuel Essentiel — 4 Reels (290 € – 350 €/mois)" selected>Pack Mensuel « Essentiel » — 4 Reels (290 € – 350 €/mois)</option>
+                  <option value="Pack Mensuel Boost — 8 Reels (550 € – 650 €/mois)">Pack Mensuel « Boost » — 8 Reels (550 € – 650 €/mois)</option>
+                  <option value="Pack Photo Vitrine (120 € – 150 €)">Pack Photo « Vitrine » (120 € – 150 €)</option>
+                  <option value="Pack Mensuel Présence — 4 posts photo (190 € – 240 €/mois)">Pack Mensuel « Présence » — 4 posts photo (190 € – 240 €/mois)</option>
+                  <option value="Pack Mensuel Visibilité — 8 posts + stories (320 € – 390 €/mois)">Pack Mensuel « Visibilité » — 8 posts + stories (320 € – 390 €/mois)</option>
+                  <option value="Pack Reels + Option Duo (+4 posts photo)">Pack Reels + Option Duo (+4 posts photo)</option>
+                  <option value="Prestation sur-mesure / Distanciel / Sport">Prestation sur-mesure / Distanciel / Sport</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="client-message" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Votre projet en quelques mots</label>
+                <textarea id="client-message" name="message" rows="4" required placeholder="Parlez-nous de votre commerce, de vos objectifs ou de vos dates souhaitées..." class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#0a0f1d] text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#00d2ff]"></textarea>
+              </div>
+
+              <button id="submit-btn" type="submit" class="w-full py-3.5 rounded-xl text-base font-bold text-white bg-gradient-to-r from-[#00d2ff] to-[#7b2cbf] hover:opacity-95 transition-opacity shadow-glow-cyan disabled:opacity-60">
+                Envoyer ma demande de devis
+              </button>
+
+              <!-- Message de confirmation Formspree -->
+              <div id="form-confirmation" class="hidden rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-4 text-sm text-emerald-800 dark:text-emerald-200" role="status">
+                <p class="font-bold">✅ Demande envoyée avec succès !</p>
+                <p class="mt-1 text-xs opacity-90">
+                  Merci pour votre message. Brixolide Studio vous répondra très rapidement.
+                </p>
+              </div>
+
+              <!-- Message d'erreur Formspree -->
+              <div id="form-error" class="hidden rounded-2xl border border-red-500/40 bg-red-500/10 p-4 text-sm text-red-800 dark:text-red-200" role="alert">
+                <p class="font-bold">❌ Une erreur est survenue lors de l'envoi.</p>
+                <p class="mt-1 text-xs opacity-90">
+                  Vous pouvez réessayer ou nous écrire directement à <a href="mailto:contact.brixolidestudio@gmail.com" class="underline font-semibold">contact.brixolidestudio@gmail.com</a>.
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIED DE PAGE ===================== -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0a0f1d] py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <p>© 2026–2027 <strong class="text-slate-900 dark:text-white">Brixolide Studio</strong> — Tous droits réservés.</p>
+      <p>Thônes &amp; Annecy (Haute-Savoie) • Distanciel</p>
+    </div>
+  </footer>
+
+  <!-- ===================== MODAL DE PRÉVISUALISATION ===================== -->
+  <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-xl rounded-3xl border border-slate-700 bg-[#11182c] text-white p-6 sm:p-8 shadow-2xl">
+      <button type="button" onclick="closePreviewModal()" aria-label="Fermer la fenêtre" class="absolute top-4 right-4 p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#00d2ff]/15 text-[#00d2ff] border border-[#00d2ff]/40 mb-3">
+        Aperçu Portfolio
+      </span>
+      <h3 id="modal-title" class="text-2xl font-extrabold text-white"></h3>
+      <p id="modal-desc" class="text-sm text-slate-300 mt-2 leading-relaxed"></p>
+
+      <!-- Cadre vidéo / image placeholder -->
+      <div class="mt-6 aspect-video rounded-2xl border border-slate-700 bg-gradient-to-br from-[#0a0f1d] via-[#131c36] to-[#1e1136] flex flex-col items-center justify-center p-6 text-center">
+        <div class="w-14 h-14 rounded-full bg-[#00d2ff]/20 border border-[#00d2ff] flex items-center justify-center mb-3">
+          <svg class="w-7 h-7 text-[#00d2ff]" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </div>
+        <p class="text-sm font-semibold text-white">Zone de lecture média prête à intégrer</p>
+        <p class="text-xs text-slate-400 mt-1">Remplacez ce bloc par une balise &lt;iframe&gt; YouTube ou &lt;video&gt; MP4.</p>
+      </div>
+
+      <div class="mt-6 flex justify-end gap-3">
+        <button type="button" onclick="closePreviewModal()" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 transition-colors">
+          Fermer
+        </button>
+        <a href="#contact" onclick="closePreviewModal()" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#00d2ff] to-[#7b2cbf] hover:opacity-95 transition-opacity">
+          Demander un devis similaire
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SCRIPTS INTERACTIFS ===================== -->
+  <script>
+    // 1. Toggle thème clair / sombre
+    const themeToggle = document.getElementById('theme-toggle');
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // 2. Menu mobile
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 3. Filtres du Portfolio
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const portfolioCards = document.querySelectorAll('.portfolio-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-[#00d2ff]', 'text-slate-950');
+          b.classList.add('bg-slate-200', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+        });
+        btn.classList.add('bg-[#00d2ff]', 'text-slate-950');
+        btn.classList.remove('bg-slate-200', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+
+        portfolioCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 4. Onglets Services & Tarifs
+    function switchServiceTab(tab) {
+      const videoSec = document.getElementById('section-service-video');
+      const photoSec = document.getElementById('section-service-photo');
+      const tabs = {
+        video: document.getElementById('tab-video'),
+        photo: document.getElementById('tab-photo'),
+        all: document.getElementById('tab-all')
+      };
+
+      Object.values(tabs).forEach(el => {
+        el.className = 'service-tab px-5 py-2.5 rounded-2xl text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:border-[#00d2ff] transition-all';
+      });
+
+      if (tab === 'video') {
+        videoSec.classList.remove('hidden');
+        photoSec.classList.add('hidden');
+        tabs.video.className = 'service-tab px-5 py-2.5 rounded-2xl text-sm font-bold bg-[#00d2ff] text-slate-950 shadow-glow-cyan transition-all';
+      } else if (tab === 'photo') {
+        videoSec.classList.add('hidden');
+        photoSec.classList.remove('hidden');
+        tabs.photo.className = 'service-tab px-5 py-2.5 rounded-2xl text-sm font-bold bg-[#7b2cbf] text-white shadow-glow-violet transition-all';
+      } else {
+        videoSec.classList.remove('hidden');
+        photoSec.classList.remove('hidden');
+        tabs.all.className = 'service-tab px-5 py-2.5 rounded-2xl text-sm font-bold bg-gradient-to-r from-[#00d2ff] to-[#7b2cbf] text-white transition-all';
+      }
+    }
+
+    // 5. Pré-remplir le pack dans le formulaire de devis
+    function selectPackForQuote(packName) {
+      const select = document.getElementById('pack-select');
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value === packName) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 6. Modal de prévisualisation
+    const modal = document.getElementById('preview-modal');
+    function openPreviewModal(title, desc) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-desc').textContent = desc;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closePreviewModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closePreviewModal();
+    });
+
+    // 7. Envoi réel du formulaire via Formspree (AJAX)
+    const quoteForm = document.getElementById('quote-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const confirmation = document.getElementById('form-confirmation');
+    const errorBox = document.getElementById('form-error');
+
+    quoteForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      confirmation.classList.add('hidden');
+      errorBox.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Envoi en cours...';
+
+      try {
+        const response = await fetch(quoteForm.action, {
+          method: quoteForm.method,
+          body: new FormData(quoteForm),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          confirmation.classList.remove('hidden');
+          quoteForm.reset();
+        } else {
+          errorBox.classList.remove('hidden');
+        }
+      } catch (err) {
+        errorBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Envoyer ma demande de devis';
+      }
+    });
+  </script>
+</body>
+</html>
